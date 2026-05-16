@@ -1,0 +1,9 @@
+package com.example.spring.repository;
+
+import com.example.spring.entity.UsuarioNenomonEntity;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface UsuarioNenomonRepository extends CrudRepository<UsuarioNenomonEntity, Long> {
+}
