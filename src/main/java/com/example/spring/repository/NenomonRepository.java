@@ -10,4 +10,5 @@ import java.util.List;
 public interface NenomonRepository extends CrudRepository<NenomonEntity, Long> {
     List<NenomonEntity> findByTipo(String tipo);
     List<NenomonEntity> findByNameContainingIgnoreCase(String nombre);
+    NenomonEntity findByName(String nombre);
 }
