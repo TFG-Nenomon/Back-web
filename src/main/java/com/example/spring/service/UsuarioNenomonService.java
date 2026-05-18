@@ -29,6 +29,24 @@ public class UsuarioNenomonService {
     public UsuarioNenomonEntity findById(Long id) {
         return usuarioNenomonRepository.findById(id).get();
     }
+    public List<Long> getTeamIds(String email) {
+
+        UsuarioEntity user = usuarioRepository.findByEmail(email);
+
+        if (user == null) {
+            throw new RuntimeException("Usuario no encontrado");
+        }
+
+        List<UsuarioNenomonEntity> team =
+                usuarioNenomonRepository.findByUsuario(user);
+
+        return team.stream()
+                .map(rel -> rel.getNenomon().getId())
+                .toList();
+    }
+
+
+
     @Transactional
     public void saveTeam(String username, List<NenomonDTO> team) {
 
@@ -38,10 +56,8 @@ public class UsuarioNenomonService {
             throw new RuntimeException("Usuario no encontrado");
         }
 
-        // borrar equipo anterior
         usuarioNenomonRepository.deleteByUsuario(user);
 
-        // insertar nuevo equipo
         for (NenomonDTO nombre : team) {
 
             NenomonEntity neno = nenomonRepository.findByName(nombre.getNombre());

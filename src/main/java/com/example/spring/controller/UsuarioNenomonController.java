@@ -20,6 +20,14 @@ public class UsuarioNenomonController {
         return usuarioNenomonService.findAll();
     }
 
+    @GetMapping("/team/{email}")
+    public ResponseEntity<List<Long>> getTeam(@PathVariable String email) {
+
+        return ResponseEntity.ok(
+                usuarioNenomonService.getTeamIds(email)
+        );
+    }
+
     @PostMapping("/save")
     public ResponseEntity<Void> save(@RequestBody SaveTeamRequest request) {
         usuarioNenomonService.saveTeam(request.getUsername(), request.getTeam());
